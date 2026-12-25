@@ -85,7 +85,7 @@ function lies() {
   const hmText = $('#hm').value.trim(), hm = hmText ? Math.round(zahl(hmText)) : null, d = $('#datum').value;
   const n = fehler('#km-f', isNaN(roh) ? (istTacho() ? 'Trag den Tachostand ein.' : 'Trag die Kilometer ein, zum Beispiel 42,5.') : km <= 0 ? (istTacho() ? `Der Tachostand muss über ${fmt(alt)} km liegen.` : 'Es müssen mehr als 0 km sein.') : km > 1000 ? 'Das sind mehr als 1.000 km. Bitte prüfen.' : '')
     + fehler('#hm-f', hm !== null && !(hm <= 20000) ? 'Höhenmeter bitte als ganze Zahl, höchstens 20.000.' : '')
-    + fehler('#da-f', !d || d < START() || d > heute() ? `Wähl einen Tag zwischen ${tag(START(), {})} und ${tag(heute(), {})}.` : '');
+    + fehler('#da-f', !d || d < START() || d > heute() ? d && d < START() ? `Die App zählt Fahrten ab dem ${tag(START(), {})}. Frühere Fahrten trägst du direkt in der Tabelle ein.` : heute() === START() ? `Bis zum Start geht nur der ${tag(START(), {})}.` : d ? 'Der Tag liegt in der Zukunft.' : 'Wähl ein Datum.' : '');
   if (n) { $(['#km', '#hm', '#datum'].find((_, i) => !$(['#km-f', '#hm-f', '#da-f'][i]).hidden)).focus(); return null; }
   return { id: inArbeit?.id ?? crypto.randomUUID().slice(0, 18), datum: d, rad: r.name, km, hm, tour: $('#tour').value.trim() };
 }
