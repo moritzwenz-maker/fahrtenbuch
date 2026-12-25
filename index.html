@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fahrtenbuch">
+<meta name="theme-color" content="#f1f5f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1311" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<link rel="manifest" href="app.webmanifest">
+<title>Fahrtenbuch</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="app" hidden>
+  <p id="netz" role="status" hidden></p>
+
+  <section id="s-eintragen" aria-labelledby="t-eintragen">
+    <h1 id="t-eintragen">Neue Fahrt</h1>
+    <div id="meldung" role="status"></div>
+    <form id="form" novalidate>
+      <fieldset><legend>Rad</legend><div id="raeder"></div></fieldset>
+      <div class="karte felder">
+        <div id="art" class="segment" role="radiogroup" aria-label="Was gibst du ein?" hidden>
+          <label><input type="radio" name="art" value="strecke" checked><span>Strecke</span></label>
+          <label><input type="radio" name="art" value="tacho"><span>Tachostand</span></label>
+        </div>
+        <div class="feld gross"><label for="km" id="km-l">Kilometer</label>
+          <div><input id="km" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="km-h km-f" required><span aria-hidden="true">km</span></div></div>
+        <p id="km-h" class="hilfe" hidden></p><p id="km-f" class="fehler" role="alert" hidden></p>
+        <div class="feld gross"><label for="hm">Höhenmeter</label>
+          <div><input id="hm" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="hm-h hm-f"><span aria-hidden="true">Hm</span></div></div>
+        <p id="hm-h" class="hilfe" hidden></p><p id="hm-f" class="fehler" role="alert" hidden></p>
+        <div class="feld"><label for="datum">Datum</label><input id="datum" type="date" required aria-describedby="da-f"></div>
+        <p id="da-f" class="fehler" role="alert" hidden></p>
+        <div class="feld"><label for="tour">Tour</label><input id="tour" maxlength="120" autocomplete="off" placeholder="Wenn du magst"></div>
+      </div>
+      <button id="speichern" class="haupt">Fahrt speichern</button>
+      <div id="bearbeiten" hidden><button type="button" id="abbrechen">Abbrechen</button><button type="button" id="loeschen" class="rot">Fahrt löschen</button></div>
+    </form>
+  </section>
+
+  <section id="s-uebersicht" aria-labelledby="t-uebersicht">
+    <h1 id="t-uebersicht">Übersicht</h1>
+    <div class="jahrwahl"><button id="zurueck" aria-label="Jahr zurück"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="schild"><div><span id="w-jahr"></span><strong id="w-km"></strong></div></div>
+      <button id="vor" aria-label="Jahr vor"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <p id="w-text" class="unter"></p>
+    <div class="karte"><h2>Räder</h2><div id="d-raeder"></div></div>
+    <div class="karte"><h2>Höhenmeter pro Monat</h2><p id="hm-text" class="ablesen"></p><div id="d-hm"></div><p id="hm-leg" class="legende"></p></div>
+    <div class="karte"><h2>Kilometer pro Jahr</h2><div id="d-jahre"></div></div>
+    <details class="karte"><summary>Alle Zahlen als Tabelle</summary><div id="d-tab"></div></details>
+  </section>
+
+  <section id="s-fahrten" aria-labelledby="t-fahrten">
+    <h1 id="t-fahrten">Fahrten</h1><div id="liste"></div>
+  </section>
+</main>
+
+<nav id="tabs" aria-label="Bereiche" hidden>
+  <a href="#" data-t="eintragen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Eintragen</a>
+  <a href="#" data-t="uebersicht"><svg viewBox="0 0 24 24"><path d="M3 19l6-11 4 6 3-4 5 9z"/></svg>Übersicht</a>
+  <a href="#" data-t="fahrten"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Fahrten</a>
+</nav>
+
+<main id="start" hidden>
+  <h1>Fahrtenbuch</h1>
+  <p>Füge hier einmal deinen persönlichen Link ein. Danach merkt sich die App alles.</p>
+  <form id="start-form"><label for="link">Persönlicher Link</label><input id="link" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="link-f">
+  <p id="link-f" class="fehler" role="alert" hidden></p><button class="haupt">App verbinden</button></form>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
